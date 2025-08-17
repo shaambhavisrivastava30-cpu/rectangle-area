@@ -1,0 +1,86 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rectangle Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #0d6efd;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #094ec2;
+    }
+    #result {
+      margin-top: 16px;
+      padding: 12px;
+      background: #f0f4ff;
+      border: 1px dashed #9bb4ff;
+      border-radius: 8px;
+      min-height: 40px;
+      color: #0b234a;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Rectangle Calculator</h1>
+    <button onclick="calcRectangle()">Calculate</button>
+    <div id="result">Area & Perimeter will appear here</div>
+  </div>
+
+  <script>
+    function calcRectangle() {
+      const lengthStr = prompt("Enter the length of the rectangle:");
+      const widthStr = prompt("Enter the width of the rectangle:");
+
+      if (lengthStr === null || widthStr === null) {
+        document.getElementById("result").textContent = "Calculation canceled.";
+        return;
+      }
+
+      const length = parseFloat(lengthStr);
+      const width = parseFloat(widthStr);
+
+      if (!Number.isFinite(length) || !Number.isFinite(width) || length <= 0 || width <= 0) {
+        document.getElementById("result").textContent = "Please enter valid positive numbers.";
+        return;
+      }
+
+      const area = length * width;
+      const perimeter = 2 * (length + width);
+
+      document.getElementById("result").textContent =
+       ` Length: ${length}\nWidth: ${width}\nArea: ${area}\nPerimeter: ${perimeter}`;
+    }
+  </script>
+</body>
+</html>
